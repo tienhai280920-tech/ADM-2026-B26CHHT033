@@ -1,0 +1,109 @@
+# ADM 2026 | Four progressive local Spark labs
+
+4 bài thực hành để học viên cao học PTIT chạy offline (sau khi cài phần mềm).
+
+## Môi trường chuẩn
+- Windows 10/11 x64 (PowerShell) hoặc Ubuntu 22.04/24.04.
+- Python 3.11 x64, OpenJDK/Temurin 17, RAM >= 8 GB (khuyến nghị 16 GB), trống >= 6 GB.
+- PySpark 3.5.10, chế độ `local[2]`; không yêu cầu Docker, Kafka, Hadoop cluster, cloud, GPU.
+- Lưu thư mục ở đường dẫn đơn giản, không dấu, ví dụ `C:\ADM_Labs`.
+
+## Windows PowerShell (chạy tại thư mục có README)
+```powershell
+py -3.11 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install --upgrade pip
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+java -version
+.\.venv\Scripts\python.exe scripts\lab1_smoke.py
+.\.venv\Scripts\python.exe scripts\generate_data.py
+.\.venv\Scripts\python.exe scripts\lab2_batch.py
+.\.venv\Scripts\python.exe scripts\lab2_query.py
+.\.venv\Scripts\python.exe scripts\lab2_stream.py
+.\.venv\Scripts\python.exe scripts\lab3_clean.py
+.\.venv\Scripts\python.exe scripts\lab3_validate.py
+.\.venv\Scripts\python.exe scripts\lab4_models.py
+.\.venv\Scripts\python.exe scripts\lab4_nn.py
+.\.venv\Scripts\python.exe scripts\lab4_temporal.py
+```
+
+## Ubuntu
+```bash
+python3.11 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python scripts/lab1_smoke.py
+.venv/bin/python scripts/generate_data.py
+.venv/bin/python scripts/lab2_batch.py
+.venv/bin/python scripts/lab2_query.py
+.venv/bin/python scripts/lab2_stream.py
+.venv/bin/python scripts/lab3_clean.py
+.venv/bin/python scripts/lab3_validate.py
+.venv/bin/python scripts/lab4_models.py
+.venv/bin/python scripts/lab4_nn.py
+.venv/bin/python scripts/lab4_temporal.py
+```
+
+Đối với Windows, cần cấu hình `JAVA_HOME` là thư mục JDK 17 (không phải `bin`). Khuyến nghị `java -version` và biến `JAVA_HOME` đều trỏ JDK 17; khởi động lại PowerShell sau khi thay đổi biến hệ thống. Nếu Windows phát sinh lỗi Hadoop native/winutils, thử chạy trong WSL2 Ubuntu, KHÔNG lấy winutils.exe từ nguồn không rõ xuất xứ.
+
+## Dữ liệu và tính minh bạch
+- `scripts/generate_data.py` tạo **dữ liệu nhân tạo** theo schema của UCI Bike Sharing với 17.544 quan sát, không truy cập mạng.
+- Học viên có thể **thay** `data/raw/hour.csv` bằng dữ liệu thật `hour.csv` của UCI, URL: https://archive.ics.uci.edu/dataset/275/bike-sharing-dataset (CC BY 4.0). Phải nêu dữ liệu thật / mô phỏng trong báo cáo, ghi nguồn.
+- `lake/scale_demo` chỉ nhân bản dữ liệu 10 lần để thử nghiệm kỹ thuật; KHÔNG coi là 175 nghìn quan sát độc lập.
+- `lab2_stream.py` dùng **file source**; đây là mô phỏng luồng phát sự kiện trên máy local, không phải Kafka production và không chứng minh độ trễ đầu-cuối production.
+- **Cảnh báo:** `lab2_stream.py` xóa thư mục `stream/inbox`, `stream/checkpoint`, `lake/stream_bronze` khi chạy lại để có thí nghiệm tái lập. Sao lưu nếu cần.
+- `lab3_clean.py` chủ động đưa lỗi vào dữ liệu ở bộ nhớ phục vụ bài tập; dữ liệu đầu vào Bronze không bị sửa.
+- `lab4_nn.py` dùng MLP 2 tầng ẩn chạy CPU với scikit-learn, không phải huấn luyện deep learning phân tán.
+
+## Kết quả kiểm tra cơ bản
+- `reports/lab1_environment.json`: Spark local; 10.000 bản ghi; 5 nhóm × 2.000.
+- `reports/lab2_batch.json`: Bronze bằng số bản ghi CSV; scale_demo = 10 × Bronze.
+- `reports/lab2_stream.json`: 4 JSON files; 120 events được Spark tiếp nhận.
+- `reports/lab3_quality.json`: thống kê lỗi và số bản ghi Silver.
+- `reports/lab4_models.json`: mô hình LR, RF, baseline; RMSE/MAE/R²; tách train/test theo thời gian.
+- `reports/lab4_nn.json`: kết quả MLP CPU.
+- `reports/lab4_temporal.json`: thống kê dữ liệu động theo năm/tháng.
+
+## Sử dụng trong chấm điểm
+Mã nguồn là ví dụ tham chiếu có thể chạy, **không phải đáp án cho điểm tối đa**. Học viên cần giải thích, thực hiện tối thiểu 2 thay đổi được kiểm chứng, kiểm tra đầu ra, phân tích hạn chế và demo được trên máy mình. Xem 4 tài liệu Lab Guide và tài liệu Kế hoạch - Rubric.
+
+## Tài liệu nguồn
+1. Đề cương PTIT Advanced Data Mining 2026 (user-provided).
+2. Apache Spark 3.5.10: https://spark.apache.org/docs/3.5.10/
+3. Spark Structured Streaming: https://spark.apache.org/docs/3.5.10/structured-streaming-programming-guide.html
+4. UCI Bike Sharing: https://archive.ics.uci.edu/dataset/275/bike-sharing-dataset — Fanaee-T, H., 2013, DOI:10.24432/C5W894, CC BY 4.0.
+
+## Deep Learning mở rộng tùy chọn — PyTorch CPU
+
+Có thể cài riêng PyTorch CPU, không thay đổi requirements.txt bắt buộc:
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+.\.venv\Scripts\python.exe scripts\lab4_torch_optional.py
+```
+
+Mô hình minh họa gồm hai hidden layers (32,16), 100 epochs, chạy CPU; kết quả tại `reports/lab4_torch_optional.json`. **Không cần làm phần này để hoàn thành các yêu cầu cốt lõi.**
+
+---
+
+## Lab 01 — Trần Tiến Hải (B26CHHT033)
+
+**Môi trường đã chạy:** Windows 11 Pro 64-bit (10.0.26300), Intel Core i5-13420H (8 nhân/12 luồng), RAM 15,7 GB · Python 3.11.9 · OpenJDK Temurin 17.0.21.1 · PySpark 3.5.10 · master `local[2]` · thư mục `D:\ADM_Labs`.
+
+**Nguồn dữ liệu:** phương án A — `data/raw/hour.csv` synthetic (seed 2026, 17.544 dòng, 17 cột); xem `data/PROVENANCE.md`. Bộ UCI gốc: Fanaee-T (2013), DOI 10.24432/C5W894, CC BY 4.0.
+
+**Cài đặt và chạy lại (Windows):**
+- `1_CAI_DAT.bat` — tải/cài Python 3.11.9 (python.org), JDK Temurin 17 (adoptium.net, bật JAVA_HOME), giải nén Starter, tạo `.venv`, cài `requirements.txt`.
+- `2_CHAY_LAB1.bat` — chạy lần lượt `steps/*.ps1`: kiểm tra phiên bản, `lab1_smoke.py`, `lab1_explore.py`, thay đổi 5→10 nhóm (tự khôi phục), E1, E2, thông tin máy. Log trong `logs/`.
+- Hoặc chạy tay: `.\.venv\Scripts\python.exe scripts\lab1_smoke.py`, `scripts\lab1_explore.py`, `scripts\lab1_e1_parallel.py "local[1]"` / `"local[2]"`, `scripts\lab1_e2_query.py`.
+
+**Kết quả chính (`reports/lab1/`):**
+| Hạng mục | Kết quả |
+|---|---|
+| Smoke test | local[2], 10.000 dòng, 2 partition, 5 nhóm × 2.000 |
+| Thay đổi cá nhân | 10 nhóm × 1.000, sau đó khôi phục 5 × 2.000 |
+| Khảo sát | 17.544 dòng × 17 cột; cnt mean 143,09, min 1, max 388 |
+| E1 (200 triệu dòng) | median local[1] 2,461 s; local[2] 1,798 s (≈1,37×) |
+| E2 | avg cnt theo giờ ngày làm việc; đỉnh 7–8h và 17–18h; kiểm chứng pandas giờ 8, 17 |
+
+**Tệp mới so với Starter:** `scripts/lab1_explore.py` (theo hướng dẫn), `scripts/lab1_e1_parallel.py`, `scripts/lab1_e2_query.py`, `*.bat`, `steps/*.ps1` (tự viết, có AI hỗ trợ). Báo cáo: `reports/lab1/ADM_B26CHHT033_Lab01.pdf`.
+
+**Hạn chế:** dữ liệu synthetic, không suy rộng sang hành vi thật; thời gian E1 phụ thuộc máy. Cảnh báo winutils/NativeCodeLoader trên Windows không ảnh hưởng Lab 1.

@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+*.pem
+lake/
+models/
+stream/
+checkpoints/
+
+# Lab 01 - file cai dat va log tam
+python-3.11.9-amd64.exe
+temurin17.msi
+logs/*.done
