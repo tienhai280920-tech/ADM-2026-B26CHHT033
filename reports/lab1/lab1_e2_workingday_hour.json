@@ -1,0 +1,146 @@
+[
+  {
+    "hr": 0,
+    "avg_cnt": 74.15,
+    "n_hours": 519,
+    "max_cnt": 176
+  },
+  {
+    "hr": 1,
+    "avg_cnt": 72.49,
+    "n_hours": 519,
+    "max_cnt": 167
+  },
+  {
+    "hr": 2,
+    "avg_cnt": 73.43,
+    "n_hours": 519,
+    "max_cnt": 190
+  },
+  {
+    "hr": 3,
+    "avg_cnt": 71.84,
+    "n_hours": 519,
+    "max_cnt": 203
+  },
+  {
+    "hr": 4,
+    "avg_cnt": 73.99,
+    "n_hours": 519,
+    "max_cnt": 184
+  },
+  {
+    "hr": 5,
+    "avg_cnt": 71.0,
+    "n_hours": 519,
+    "max_cnt": 175
+  },
+  {
+    "hr": 6,
+    "avg_cnt": 73.67,
+    "n_hours": 519,
+    "max_cnt": 176
+  },
+  {
+    "hr": 7,
+    "avg_cnt": 257.91,
+    "n_hours": 519,
+    "max_cnt": 363
+  },
+  {
+    "hr": 8,
+    "avg_cnt": 256.83,
+    "n_hours": 519,
+    "max_cnt": 347
+  },
+  {
+    "hr": 9,
+    "avg_cnt": 163.45,
+    "n_hours": 519,
+    "max_cnt": 264
+  },
+  {
+    "hr": 10,
+    "avg_cnt": 162.67,
+    "n_hours": 519,
+    "max_cnt": 283
+  },
+  {
+    "hr": 11,
+    "avg_cnt": 160.29,
+    "n_hours": 519,
+    "max_cnt": 260
+  },
+  {
+    "hr": 12,
+    "avg_cnt": 161.74,
+    "n_hours": 519,
+    "max_cnt": 255
+  },
+  {
+    "hr": 13,
+    "avg_cnt": 164.19,
+    "n_hours": 519,
+    "max_cnt": 266
+  },
+  {
+    "hr": 14,
+    "avg_cnt": 162.16,
+    "n_hours": 519,
+    "max_cnt": 271
+  },
+  {
+    "hr": 15,
+    "avg_cnt": 160.85,
+    "n_hours": 519,
+    "max_cnt": 271
+  },
+  {
+    "hr": 16,
+    "avg_cnt": 160.62,
+    "n_hours": 519,
+    "max_cnt": 261
+  },
+  {
+    "hr": 17,
+    "avg_cnt": 258.39,
+    "n_hours": 519,
+    "max_cnt": 388
+  },
+  {
+    "hr": 18,
+    "avg_cnt": 258.98,
+    "n_hours": 519,
+    "max_cnt": 370
+  },
+  {
+    "hr": 19,
+    "avg_cnt": 161.09,
+    "n_hours": 519,
+    "max_cnt": 254
+  },
+  {
+    "hr": 20,
+    "avg_cnt": 162.97,
+    "n_hours": 519,
+    "max_cnt": 262
+  },
+  {
+    "hr": 21,
+    "avg_cnt": 72.19,
+    "n_hours": 519,
+    "max_cnt": 171
+  },
+  {
+    "hr": 22,
+    "avg_cnt": 74.57,
+    "n_hours": 519,
+    "max_cnt": 169
+  },
+  {
+    "hr": 23,
+    "avg_cnt": 72.1,
+    "n_hours": 519,
+    "max_cnt": 160
+  }
+]

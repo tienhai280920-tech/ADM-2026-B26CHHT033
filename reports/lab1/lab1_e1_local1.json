@@ -1,0 +1,13 @@
+{
+  "master": "local[1]",
+  "rows": 200000000,
+  "partitions": 1,
+  "groups": 100,
+  "times_s": [
+    2.622,
+    2.411,
+    2.461
+  ],
+  "median_s": 2.461,
+  "cpu_count": 12
+}
