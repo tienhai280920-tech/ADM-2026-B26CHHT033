@@ -1,0 +1,14 @@
+{
+  "source_rows": 17544,
+  "x10": {
+    "rows": 175440,
+    "size_mb": 5.106,
+    "check": true
+  },
+  "x15": {
+    "rows": 263160,
+    "size_mb": 6.567,
+    "check": true
+  },
+  "notice": "Ban nhan ban (crossJoin) khong phai du lieu that, khong dai dien hieu nang cluster."
+}

@@ -1,0 +1,41 @@
+{
+  "query": "groupBy(yr,mnth).agg(avg(cnt),count)",
+  "results": [
+    {
+      "scale": "1x",
+      "rows": 17544,
+      "size_mb": 0.688,
+      "groups": 24,
+      "times_s": [
+        0.381,
+        0.334,
+        0.294
+      ],
+      "median_s": 0.334
+    },
+    {
+      "scale": "5x",
+      "rows": 87720,
+      "size_mb": 2.349,
+      "groups": 24,
+      "times_s": [
+        0.272,
+        0.272,
+        0.277
+      ],
+      "median_s": 0.272
+    },
+    {
+      "scale": "10x",
+      "rows": 175440,
+      "size_mb": 3.958,
+      "groups": 24,
+      "times_s": [
+        0.236,
+        0.235,
+        0.237
+      ],
+      "median_s": 0.236
+    }
+  ]
+}

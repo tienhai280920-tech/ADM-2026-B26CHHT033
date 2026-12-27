@@ -1,0 +1,94 @@
+{
+  "emit_interval_s": 1.0,
+  "trigger": "1 second",
+  "maxFilesPerTrigger": 1,
+  "reps": 3,
+  "results": [
+    {
+      "scenario": "4x30",
+      "runs": [
+        {
+          "end_to_end_s": 3.888,
+          "median_file_latency_s": 1.171,
+          "events_per_batch": [
+            30,
+            30,
+            30,
+            30
+          ],
+          "received_events": 120
+        },
+        {
+          "end_to_end_s": 3.355,
+          "median_file_latency_s": 0.285,
+          "events_per_batch": [
+            30,
+            30,
+            30,
+            30
+          ],
+          "received_events": 120
+        },
+        {
+          "end_to_end_s": 3.831,
+          "median_file_latency_s": 0.847,
+          "events_per_batch": [
+            30,
+            30,
+            30,
+            30
+          ],
+          "received_events": 120
+        }
+      ],
+      "median_end_to_end_s": 3.831,
+      "median_file_latency_s": 0.847
+    },
+    {
+      "scenario": "6x20",
+      "runs": [
+        {
+          "end_to_end_s": 5.902,
+          "median_file_latency_s": 0.876,
+          "events_per_batch": [
+            20,
+            20,
+            20,
+            20,
+            20,
+            20
+          ],
+          "received_events": 120
+        },
+        {
+          "end_to_end_s": 5.671,
+          "median_file_latency_s": 0.647,
+          "events_per_batch": [
+            20,
+            20,
+            20,
+            20,
+            20,
+            20
+          ],
+          "received_events": 120
+        },
+        {
+          "end_to_end_s": 5.86,
+          "median_file_latency_s": 0.838,
+          "events_per_batch": [
+            20,
+            20,
+            20,
+            20,
+            20,
+            20
+          ],
+          "received_events": 120
+        }
+      ],
+      "median_end_to_end_s": 5.86,
+      "median_file_latency_s": 0.838
+    }
+  ]
+}

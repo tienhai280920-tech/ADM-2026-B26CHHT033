@@ -1,0 +1,6 @@
+{
+  "emitted_files": 4,
+  "expected_events": 120,
+  "received_events": 120,
+  "engine": "Spark Structured Streaming file source"
+}

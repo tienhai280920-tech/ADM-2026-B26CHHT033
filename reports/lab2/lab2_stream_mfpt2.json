@@ -1,0 +1,44 @@
+{
+  "maxFilesPerTrigger": 2,
+  "trigger": "2 seconds",
+  "runs": [
+    {
+      "scenario": "A_producer_2_5s",
+      "prewrite": false,
+      "batches": [
+        {
+          "batchId": 0,
+          "numInputRows": 30
+        },
+        {
+          "batchId": 1,
+          "numInputRows": 30
+        },
+        {
+          "batchId": 2,
+          "numInputRows": 30
+        },
+        {
+          "batchId": 3,
+          "numInputRows": 30
+        }
+      ],
+      "received_events": 120
+    },
+    {
+      "scenario": "B_prewritten",
+      "prewrite": true,
+      "batches": [
+        {
+          "batchId": 0,
+          "numInputRows": 60
+        },
+        {
+          "batchId": 1,
+          "numInputRows": 60
+        }
+      ],
+      "received_events": 120
+    }
+  ]
+}
