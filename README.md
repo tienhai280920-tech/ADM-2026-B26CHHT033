@@ -107,3 +107,44 @@ Mô hình minh họa gồm hai hidden layers (32,16), 100 epochs, chạy CPU; k�
 **Tệp mới so với Starter:** `scripts/lab1_explore.py` (theo hướng dẫn), `scripts/lab1_e1_parallel.py`, `scripts/lab1_e2_query.py`, `*.bat`, `steps/*.ps1` (tự viết, có AI hỗ trợ). Báo cáo: `reports/lab1/ADM_B26CHHT033_Lab01.pdf`.
 
 **Hạn chế:** dữ liệu synthetic, không suy rộng sang hành vi thật; thời gian E1 phụ thuộc máy. Cảnh báo winutils/NativeCodeLoader trên Windows không ảnh hưởng Lab 1.
+
+---
+
+## Lab 02 — Trần Tiến Hải (B26CHHT033)
+
+**Môi trường:** như Lab 01 (Windows 11 Pro, Python 3.11.9, JDK Temurin 17.0.21.1, PySpark 3.5.10, `local[2]`, `D:\ADM_Labs`). **Dữ liệu:** synthetic `data/raw/hour.csv` (seed 2026) — không phải dữ liệu thật; bộ gốc UCI Bike Sharing, DOI 10.24432/C5W894, CC BY 4.0.
+
+**Chạy (Windows):** `LAB2_CHAY.bat` gọi lần lượt `steps/l2*.ps1`, hoặc chạy tay:
+```powershell
+.\.venv\Scripts\python.exe scripts\generate_data.py
+.\.venv\Scripts\python.exe scripts\lab2_batch.py
+.\.venv\Scripts\python.exe scripts\lab2_query.py
+.\.venv\Scripts\python.exe scripts\lab2_query_custom.py
+.\.venv\Scripts\python.exe scripts\lab2_stream.py
+.\.venv\Scripts\python.exe scripts\lab2_stream_mfpt2.py
+.\.venv\Scripts\python.exe scripts\lab2_scale15.py
+.\.venv\Scripts\python.exe scripts\lab2_e1_microbatch.py
+.\.venv\Scripts\python.exe scripts\lab2_e2_scale.py
+```
+
+**Lỗi Windows và cách xử lý:** ghi Parquet báo `HADOOP_HOME and hadoop.home.dir are unset` (thiếu winutils.exe). Không tải winutils không rõ nguồn; dùng adapter tự viết `tools/winfs/*.java` (bỏ qua thao tác quyền file POSIX), biên dịch thành `tools/adm-winfs.jar`:
+```powershell
+javac --release 11 -cp ".venv\Lib\site-packages\pyspark\jars\*" -d tools\winfs\out tools\winfs\*.java
+jar cf tools\adm-winfs.jar -C tools\winfs\out .
+```
+`scripts/common.py` chỉ bật adapter khi `os.name == 'nt'` và có file jar; trên Linux/WSL2 Spark chạy như mặc định.
+
+**Kết quả chính (`reports/lab2/`):**
+| Hạng mục | Kết quả |
+|---|---|
+| Batch | source_rows = bronze_rows = 17.544; scale_demo_rows = 175.440 (10×) |
+| Bronze | 24 phân vùng yr/mnth, 48 file Parquet, 1,02 MB |
+| Spark SQL | PartitionFilters (yr=0, mnth=1) xuất hiện trong physical plan |
+| Truy vấn tự chỉnh | AVG(cnt) lớn nhất: hr=17 (250,81), weathersit=1 (152,37) |
+| Streaming | 4 file × 30 sự kiện, received_events = 120, checkpoint commits 0–3 |
+| maxFilesPerTrigger=2 | producer 2,5 s: 4 batch × 30; 4 file ghi sẵn: 2 batch × 60 |
+| scale 15× | 263.160 dòng, 6,57 MB (10×: 175.440 dòng, 5,11 MB) |
+| E1 | 4×30: 3,83 s; 6×20: 5,86 s; độ trễ mỗi file ≈ 0,84 s ở cả hai |
+| E2 | 1×/5×/10×: 0,69/2,35/3,96 MB; truy vấn 0,334/0,272/0,236 s (chi phí cố định chi phối) |
+
+**Hạn chế:** dữ liệu synthetic; bản nhân bản không phải mẫu độc lập; file source và máy local không đại diện Kafka/cluster production. Mã tự viết có AI hỗ trợ: `scripts/lab2_{schema,query_custom,stream_mfpt2,scale15,e1_microbatch,e2_scale}.py`, `tools/winfs`, sửa `scripts/common.py`, `LAB2_CHAY.bat`, `steps/l2*.ps1`.
