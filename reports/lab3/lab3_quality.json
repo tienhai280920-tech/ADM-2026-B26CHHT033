@@ -1,0 +1,10 @@
+{
+  "bronze_rows": 17544,
+  "dirty_rows": 17661,
+  "duplicate_rows_injected": 117,
+  "missing_hum_injected": 181,
+  "invalid_temp_injected": 116,
+  "negative_cnt_injected": 83,
+  "silver_rows": 17345,
+  "policy": "deduplicate instant; drop cnt<0 or temp outside [0,1]; fill hum null=0.5"
+}

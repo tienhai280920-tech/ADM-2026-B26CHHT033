@@ -1,0 +1,41 @@
+{
+  "bronze_rows": 17544,
+  "bronze_audit": {
+    "null_hum": 0,
+    "bad_temp": 0,
+    "bad_cnt": 0,
+    "null_event_ts": 0,
+    "bad_hr": 0,
+    "bad_mnth": 0,
+    "bad_weekday": 0,
+    "bad_workingday": 0,
+    "bad_hum_range": 0,
+    "inconsistent_cnt": 0,
+    "duplicate_instant": 0,
+    "rows": 17544
+  },
+  "dirty_rows": 17661,
+  "dirty_audit": {
+    "null_hum": 181,
+    "bad_temp": 116,
+    "bad_cnt": 83,
+    "null_event_ts": 0,
+    "bad_hr": 0,
+    "bad_mnth": 0,
+    "bad_weekday": 0,
+    "bad_workingday": 0,
+    "bad_hum_range": 0,
+    "inconsistent_cnt": 83,
+    "duplicate_instant": 117,
+    "rows": 17661
+  },
+  "distinct_instant_with_injected_value_error": 378,
+  "distinct_instant_with_any_error_or_dup": 494,
+  "sum_of_group_counts": 497,
+  "overlap_examples": {
+    "missing_and_dup": 1,
+    "missing_and_bad_temp": 1,
+    "bad_temp_and_bad_cnt": 0
+  },
+  "note": "Các nhóm lỗi giao nhau: tổng số lỗi theo nhóm không bằng số bản ghi bị loại. inconsistent_cnt trên bản lỗi chỉ do cnt=-5 được chèn; Bronze gốc nhất quán."
+}

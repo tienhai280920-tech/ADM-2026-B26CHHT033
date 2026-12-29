@@ -1,0 +1,20 @@
+{
+  "rows": 17345,
+  "duplicate_instant": 0,
+  "null_hum": 0,
+  "bad_temp": 0,
+  "bad_cnt": 0,
+  "null_event_ts": 0,
+  "bad_hr": 0,
+  "bad_mnth": 0,
+  "bad_weekday": 0,
+  "bad_workingday": 0,
+  "bad_hum_range": 0,
+  "inconsistent_cnt": 0,
+  "bad_is_weekend": 0,
+  "bad_is_peak": 0,
+  "bad_hr_cyclic": 0,
+  "silver_le_bronze": 0,
+  "bronze_rows": 17544,
+  "passed": true
+}

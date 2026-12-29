@@ -1,0 +1,77 @@
+{
+  "examples": [
+    {
+      "instant": 48,
+      "dteday": "2011-01-02",
+      "weekday": 0,
+      "hr": 23,
+      "is_weekend": 1,
+      "is_peak": 0,
+      "hr_sin": -0.2588,
+      "hr_cos": 0.9659,
+      "cnt": 64
+    },
+    {
+      "instant": 49,
+      "dteday": "2011-01-03",
+      "weekday": 1,
+      "hr": 0,
+      "is_weekend": 0,
+      "is_peak": 0,
+      "hr_sin": 0.0,
+      "hr_cos": 1.0,
+      "cnt": 27
+    },
+    {
+      "instant": 80,
+      "dteday": "2011-01-04",
+      "weekday": 2,
+      "hr": 7,
+      "is_weekend": 0,
+      "is_peak": 1,
+      "hr_sin": 0.9659,
+      "hr_cos": -0.2588,
+      "cnt": 160
+    },
+    {
+      "instant": 85,
+      "dteday": "2011-01-04",
+      "weekday": 2,
+      "hr": 12,
+      "is_weekend": 0,
+      "is_peak": 0,
+      "hr_sin": 0.0,
+      "hr_cos": -1.0,
+      "cnt": 128
+    },
+    {
+      "instant": 186,
+      "dteday": "2011-01-08",
+      "weekday": 6,
+      "hr": 17,
+      "is_weekend": 1,
+      "is_peak": 1,
+      "hr_sin": -0.9659,
+      "hr_cos": -0.2588,
+      "cnt": 152
+    }
+  ],
+  "cyclic_distance": {
+    "integer_23_vs_0": 23,
+    "circle_23_vs_0": 0.2611,
+    "integer_0_vs_1": 1,
+    "circle_0_vs_1": 0.2611,
+    "integer_0_vs_12": 12,
+    "circle_0_vs_12": 2.0
+  },
+  "avg_cnt_by_is_peak": {
+    "0": 124.56,
+    "1": 235.53
+  },
+  "avg_cnt_by_is_weekend": {
+    "0": 140.93,
+    "1": 148.26
+  },
+  "share_is_weekend": 0.2873,
+  "share_is_peak": 0.1665
+}

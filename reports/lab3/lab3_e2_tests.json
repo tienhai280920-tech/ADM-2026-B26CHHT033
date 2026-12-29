@@ -1,0 +1,190 @@
+{
+  "cases": 15,
+  "rules_tested": [
+    "null_hum",
+    "bad_temp",
+    "bad_cnt",
+    "null_event_ts",
+    "bad_hr",
+    "bad_mnth",
+    "bad_weekday",
+    "bad_workingday",
+    "bad_hum_range",
+    "inconsistent_cnt"
+  ],
+  "per_row": [
+    {
+      "case": "T01",
+      "instant": 1001,
+      "expected": [],
+      "actual": [],
+      "ok": true
+    },
+    {
+      "case": "T02",
+      "instant": 1002,
+      "expected": [],
+      "actual": [],
+      "ok": true
+    },
+    {
+      "case": "T03",
+      "instant": 1003,
+      "expected": [],
+      "actual": [],
+      "ok": true
+    },
+    {
+      "case": "T04",
+      "instant": 1004,
+      "expected": [
+        "bad_hr"
+      ],
+      "actual": [
+        "bad_hr"
+      ],
+      "ok": true
+    },
+    {
+      "case": "T05",
+      "instant": 1005,
+      "expected": [
+        "bad_hr"
+      ],
+      "actual": [
+        "bad_hr"
+      ],
+      "ok": true
+    },
+    {
+      "case": "T06",
+      "instant": 1006,
+      "expected": [
+        "bad_mnth"
+      ],
+      "actual": [
+        "bad_mnth"
+      ],
+      "ok": true
+    },
+    {
+      "case": "T07",
+      "instant": 1007,
+      "expected": [
+        "bad_mnth"
+      ],
+      "actual": [
+        "bad_mnth"
+      ],
+      "ok": true
+    },
+    {
+      "case": "T08",
+      "instant": 1008,
+      "expected": [
+        "bad_workingday"
+      ],
+      "actual": [
+        "bad_workingday"
+      ],
+      "ok": true
+    },
+    {
+      "case": "T09",
+      "instant": 1009,
+      "expected": [
+        "bad_weekday"
+      ],
+      "actual": [
+        "bad_weekday"
+      ],
+      "ok": true
+    },
+    {
+      "case": "T10",
+      "instant": 1010,
+      "expected": [
+        "inconsistent_cnt"
+      ],
+      "actual": [
+        "inconsistent_cnt"
+      ],
+      "ok": true
+    },
+    {
+      "case": "T11",
+      "instant": 1011,
+      "expected": [
+        "bad_hum_range"
+      ],
+      "actual": [
+        "bad_hum_range"
+      ],
+      "ok": true
+    },
+    {
+      "case": "T12",
+      "instant": 1012,
+      "expected": [
+        "null_hum"
+      ],
+      "actual": [
+        "null_hum"
+      ],
+      "ok": true
+    },
+    {
+      "case": "T13",
+      "instant": 1013,
+      "expected": [
+        "bad_temp"
+      ],
+      "actual": [
+        "bad_temp"
+      ],
+      "ok": true
+    },
+    {
+      "case": "T14",
+      "instant": 1014,
+      "expected": [
+        "bad_cnt",
+        "inconsistent_cnt"
+      ],
+      "actual": [
+        "bad_cnt",
+        "inconsistent_cnt"
+      ],
+      "ok": true
+    },
+    {
+      "case": "T15",
+      "instant": 1001,
+      "expected": [],
+      "actual": [],
+      "ok": true
+    }
+  ],
+  "duplicate_check": {
+    "expected": 1,
+    "actual": 1,
+    "ok": true
+  },
+  "kept_after_clean": {
+    "expected": [
+      "T01",
+      "T02",
+      "T03",
+      "T12"
+    ],
+    "actual": [
+      "T01",
+      "T02",
+      "T03",
+      "T12"
+    ],
+    "ok": true
+  },
+  "failures": 0,
+  "passed": true
+}
