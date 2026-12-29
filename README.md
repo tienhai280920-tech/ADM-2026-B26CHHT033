@@ -148,3 +148,34 @@ jar cf tools\adm-winfs.jar -C tools\winfs\out .
 | E2 | 1×/5×/10×: 0,69/2,35/3,96 MB; truy vấn 0,334/0,272/0,236 s (chi phí cố định chi phối) |
 
 **Hạn chế:** dữ liệu synthetic; bản nhân bản không phải mẫu độc lập; file source và máy local không đại diện Kafka/cluster production. Mã tự viết có AI hỗ trợ: `scripts/lab2_{schema,query_custom,stream_mfpt2,scale15,e1_microbatch,e2_scale}.py`, `tools/winfs`, sửa `scripts/common.py`, `LAB2_CHAY.bat`, `steps/l2*.ps1`.
+
+---
+
+## Lab 03 — Trần Tiến Hải (B26CHHT033)
+
+**Môi trường và dữ liệu:** như Lab 02; đầu vào `lake/bronze/` (17.544 dòng, synthetic seed 2026). Lỗi được chèn **trong RAM** có kiểm soát; Bronze không bị sửa.
+
+**Chạy (Windows):** `LAB3_CHAY.bat` gọi lần lượt `steps/l3*.ps1`, hoặc chạy tay:
+```powershell
+.\.venv\Scripts\python.exe scripts\lab3_audit.py       # audit trước làm sạch
+.\.venv\Scripts\python.exe scripts\lab3_clean.py       # chèn lỗi + Silver (mã có sẵn)
+.\.venv\Scripts\python.exe scripts\lab3_validate.py    # validation (đã mở rộng)
+.\.venv\Scripts\python.exe scripts\lab3_features.py    # kiểm chứng is_weekend/is_peak/hr_sin/hr_cos
+.\.venv\Scripts\python.exe scripts\lab3_e1_missing.py  # E1: hum→0,5 vs bỏ dòng vs median train
+.\.venv\Scripts\python.exe scripts\lab3_e2_tests.py    # E2: 15 ca kiểm thử expected–actual
+```
+
+**Kết quả chính (`reports/lab3/`):**
+| Hạng mục | Kết quả |
+|---|---|
+| Audit Bronze gốc | 0 lỗi ở cả 11 kiểm tra (kể cả cnt = casual + registered) |
+| Bản lỗi trong RAM | 17.661 dòng: trùng 117, hum thiếu 181, temp ngoài [0,1] 116, cnt<0 83 (tổng 497, nhưng chỉ 494 instant vì giao nhau) |
+| Silver | 17.345 dòng (mất 199 so với Bronze, 1,13%); phân vùng yr, 4 file, 0,69 MB |
+| Validation | passed = true: 5 kiểm tra gốc + 6 quy tắc mở rộng + kiểm tra công thức đặc trưng |
+| Đặc trưng | khoảng cách (sin,cos) 23h–0h = 0,261 = 0h–1h; AVG(cnt) is_peak 1/0: 235,53 / 124,56 |
+| E1 | A (0,5) và C (median train 0,6008) giữ 17.345 dòng; B (bỏ dòng) giữ 17.166 (mất 2,16%); A tạo đỉnh giả ở hum 0,50–0,55 |
+| E2 | 15/15 ca đúng, phát hiện 1 bản trùng, ca biên hợp lệ không bị loại → PASSED |
+
+**Tệp tự viết (có AI hỗ trợ):** `scripts/lab3_rules.py`, `lab3_audit.py`, `lab3_features.py`, `lab3_e1_missing.py`, `lab3_e2_tests.py`; sửa `scripts/lab3_validate.py` (thêm quy tắc mở rộng); `LAB3_CHAY.bat`, `steps/l3*.ps1`. Mã có sẵn giữ nguyên: `scripts/lab3_clean.py`.
+
+**Hạn chế:** lỗi là mô phỏng theo `instant % k` (gần như ngẫu nhiên, đều theo giờ), nên thiên lệch khi bỏ dòng nhỏ hơn thực tế; dữ liệu synthetic; quy tắc hum=0,5 chỉ minh họa.
