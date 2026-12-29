@@ -179,3 +179,37 @@ jar cf tools\adm-winfs.jar -C tools\winfs\out .
 **Tệp tự viết (có AI hỗ trợ):** `scripts/lab3_rules.py`, `lab3_audit.py`, `lab3_features.py`, `lab3_e1_missing.py`, `lab3_e2_tests.py`; sửa `scripts/lab3_validate.py` (thêm quy tắc mở rộng); `LAB3_CHAY.bat`, `steps/l3*.ps1`. Mã có sẵn giữ nguyên: `scripts/lab3_clean.py`.
 
 **Hạn chế:** lỗi là mô phỏng theo `instant % k` (gần như ngẫu nhiên, đều theo giờ), nên thiên lệch khi bỏ dòng nhỏ hơn thực tế; dữ liệu synthetic; quy tắc hum=0,5 chỉ minh họa.
+
+---
+
+## Lab 04 — Trần Tiến Hải (B26CHHT033)
+
+**Môi trường và dữ liệu:** như Lab 02–03; đầu vào `lake/silver/` của Lab 03 (17.345 giờ, synthetic seed 2026, `lab3_validation.json` passed = true). Nhãn `cnt`; **không** dùng `casual`, `registered` (target leakage). Chia train/test theo `event_ts`: 80% thời gian đầu là train (13.868 giờ, đến 2012-08-07 09:00 UTC), 20% cuối là test (3.477 giờ).
+
+**Chạy (Windows):** `LAB4_CHAY.bat` gọi lần lượt `steps/l4*.ps1`, hoặc chạy tay:
+```powershell
+.\.venv\Scripts\python.exe scripts\lab4_models.py       # LR, RF, baseline (mã có sẵn)
+.\.venv\Scripts\python.exe scripts\lab4_nn.py           # MLP (24,12) CPU (mã có sẵn)
+.\.venv\Scripts\python.exe scripts\lab4_temporal.py     # theo năm/tháng (mã có sẵn)
+.\.venv\Scripts\python.exe scripts\lab4_personal.py     # numTrees 8/15/25 + bỏ feature
+.\.venv\Scripts\python.exe scripts\lab4_e1_classify.py  # E1: phân loại cnt > P75 train
+.\.venv\Scripts\python.exe scripts\lab4_e2_errors.py    # E2: sai số theo tháng/khung giờ
+```
+
+**Kết quả chính (`reports/lab4/`, test theo thời gian):**
+| Mô hình | RMSE | MAE | R² |
+|---|---|---|---|
+| Baseline mean train | 75,60 | 63,32 | −0,056 (tính từ RMSE) |
+| Linear Regression | 35,45 | 28,26 | 0,768 |
+| Random Forest (15 cây, depth 6) | 25,46 | 20,30 | 0,880 |
+| MLP (24,12) CPU | 24,53 | 19,52 | 0,889 |
+
+- numTrees 8 / 15 / 25: RMSE 26,11 / 25,46 / 25,84; thời gian fit ≈ 0,7–0,8 s, không tăng theo số cây (dữ liệu nhỏ).
+- Bỏ `atemp`: LR không đổi (35,44), RF 25,46 → 26,59. Bỏ `hr_sin, hr_cos`: LR 35,45 → 55,06, RF → 33,92.
+- 2011 → 2012: cnt trung bình 120,64 → 165,37 (+37%); đỉnh tháng 6. Đây là biến động quan sát, chưa đủ để khẳng định concept drift.
+- E1: ngưỡng P75 train = 198; F1 test: Logistic Regression 0,752, RF Classifier 0,842 (baseline luôn đoán 0: F1 = 0).
+- E2: RMSE của RF ổn định 24–27 theo tháng và khung giờ; LR sai nhiều nhất ở 06–09h (43,97).
+
+**Tệp tự viết (có AI hỗ trợ):** `scripts/lab4_common.py`, `lab4_personal.py`, `lab4_e1_classify.py`, `lab4_e2_errors.py`, `LAB4_CHAY.bat`, `steps/l4*.ps1`. Mã có sẵn giữ nguyên: `lab4_models.py`, `lab4_nn.py`, `lab4_temporal.py`. `models/` không commit (theo .gitignore).
+
+**Hạn chế:** dữ liệu synthetic; Spark local[2] không phải cluster; MLP đưa dữ liệu về pandas (toPandas) nên không mở rộng cho hàng triệu dòng; mỗi cấu hình chỉ train một lần trên một split, chưa có cross-validation theo thời gian.
