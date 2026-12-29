@@ -1,0 +1,43 @@
+{
+  "n_train": 13868,
+  "n_test": 3477,
+  "epoch_split_cutoff": 1344330000.0,
+  "feature_columns": [
+    "hr",
+    "weekday",
+    "mnth",
+    "season",
+    "holiday",
+    "workingday",
+    "weathersit",
+    "temp",
+    "atemp",
+    "hum",
+    "windspeed",
+    "yr",
+    "is_weekend",
+    "is_peak",
+    "hr_sin",
+    "hr_cos"
+  ],
+  "excluded_leakage_columns": [
+    "casual",
+    "registered"
+  ],
+  "baseline_train_mean": {
+    "rmse": 75.60110234054035,
+    "mae": 63.32289977758934
+  },
+  "models": {
+    "linear_regression": {
+      "rmse": 35.45010610036348,
+      "mae": 28.261421048909195,
+      "r2": 0.7678245210790645
+    },
+    "random_forest": {
+      "rmse": 25.455651116123736,
+      "mae": 20.2985817102733,
+      "r2": 0.8802846907968713
+    }
+  }
+}

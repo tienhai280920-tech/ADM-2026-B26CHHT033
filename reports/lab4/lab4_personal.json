@@ -1,0 +1,93 @@
+{
+  "n_train": 13868,
+  "n_test": 3477,
+  "epoch_split_cutoff": 1344330000.0,
+  "numtrees": [
+    {
+      "numTrees": 8,
+      "fit_s_runs": [
+        0.917,
+        0.794,
+        0.767
+      ],
+      "fit_s_median": 0.794,
+      "rmse": 26.1054,
+      "mae": 20.8246,
+      "r2": 0.8741
+    },
+    {
+      "numTrees": 15,
+      "fit_s_runs": [
+        0.976,
+        0.839,
+        0.782
+      ],
+      "fit_s_median": 0.839,
+      "rmse": 25.4557,
+      "mae": 20.2986,
+      "r2": 0.8803
+    },
+    {
+      "numTrees": 25,
+      "fit_s_runs": [
+        0.848,
+        0.7,
+        0.713
+      ],
+      "fit_s_median": 0.713,
+      "rmse": 25.8368,
+      "mae": 20.6844,
+      "r2": 0.8767
+    }
+  ],
+  "feature_ablation": [
+    {
+      "variant": "full_16",
+      "n_features": 16,
+      "model": "linear_regression",
+      "rmse": 35.4501,
+      "mae": 28.2614,
+      "r2": 0.7678
+    },
+    {
+      "variant": "full_16",
+      "n_features": 16,
+      "model": "random_forest",
+      "rmse": 25.4557,
+      "mae": 20.2986,
+      "r2": 0.8803
+    },
+    {
+      "variant": "drop_atemp",
+      "n_features": 15,
+      "model": "linear_regression",
+      "rmse": 35.44,
+      "mae": 28.2532,
+      "r2": 0.768
+    },
+    {
+      "variant": "drop_atemp",
+      "n_features": 15,
+      "model": "random_forest",
+      "rmse": 26.5894,
+      "mae": 21.2912,
+      "r2": 0.8694
+    },
+    {
+      "variant": "drop_hr_sin_cos",
+      "n_features": 14,
+      "model": "linear_regression",
+      "rmse": 55.0565,
+      "mae": 45.9656,
+      "r2": 0.44
+    },
+    {
+      "variant": "drop_hr_sin_cos",
+      "n_features": 14,
+      "model": "random_forest",
+      "rmse": 33.925,
+      "mae": 26.8222,
+      "r2": 0.7874
+    }
+  ]
+}

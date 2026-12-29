@@ -1,0 +1,8 @@
+{
+  "algorithm": "CPU multilayer perceptron, hidden=(24,12), scikit-learn; NOT distributed Deep Learning",
+  "rmse": 24.52590421498829,
+  "mae": 19.519463025474494,
+  "r2": 0.8888699967631991,
+  "n_train": 13868,
+  "n_test": 3477
+}

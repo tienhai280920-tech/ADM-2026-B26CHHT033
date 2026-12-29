@@ -1,0 +1,65 @@
+{
+  "by_year": [
+    {
+      "yr": 0,
+      "mean_cnt": 120.64,
+      "n": 8661
+    },
+    {
+      "yr": 1,
+      "mean_cnt": 165.37,
+      "n": 8684
+    }
+  ],
+  "by_month": [
+    {
+      "mnth": 1,
+      "mean_cnt": 123.47
+    },
+    {
+      "mnth": 2,
+      "mean_cnt": 131.27
+    },
+    {
+      "mnth": 3,
+      "mean_cnt": 142.05
+    },
+    {
+      "mnth": 4,
+      "mean_cnt": 152.07
+    },
+    {
+      "mnth": 5,
+      "mean_cnt": 160.84
+    },
+    {
+      "mnth": 6,
+      "mean_cnt": 164.79
+    },
+    {
+      "mnth": 7,
+      "mean_cnt": 162.88
+    },
+    {
+      "mnth": 8,
+      "mean_cnt": 154.49
+    },
+    {
+      "mnth": 9,
+      "mean_cnt": 145.0
+    },
+    {
+      "mnth": 10,
+      "mean_cnt": 132.95
+    },
+    {
+      "mnth": 11,
+      "mean_cnt": 124.73
+    },
+    {
+      "mnth": 12,
+      "mean_cnt": 121.41
+    }
+  ],
+  "caution": "Khác biệt theo năm/tháng không tự nó chứng minh concept drift."
+}
